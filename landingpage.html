@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim Your Exclusive Reward</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    ::selection { background-color: #000; color: #fff; }
+
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      background-color: #F3F3EF;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .font-display { font-family: 'Newsreader', serif; }
+
+    .shadow-neo { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+    .shadow-neo-sm { box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); }
+    .shadow-neo-lg { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); }
+
+    .btn-primary {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-primary:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+    }
+
+    .step-card {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+    }
+
+    .sponsor-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sponsor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+    }
+    .sponsor-card:hover .sponsor-arrow {
+      transform: translateX(3px);
+    }
+    .sponsor-arrow {
+      transition: transform 0.15s ease;
+    }
+
+    .feature-check {
+      animation: slideIn 0.3s ease-out both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1), 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1), 0 0 20px 4px rgba(34,197,94,0.3); }
+    }
+
+    .cta-pulse {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    @keyframes countPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .count-pulse {
+      animation: countPulse 3s ease-in-out infinite;
+    }
+
+    .toast {
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(60px) rotate(360deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      animation: confetti-fall 1.5s ease-out forwards;
+    }
+
+    @keyframes hotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .hot-badge {
+      animation: hotPulse 1.5s ease-in-out infinite;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Newsreader', 'serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <nav class="max-w-6xl mx-auto w-full px-6 py-8 flex items-baseline justify-between">
+    <div class="flex items-baseline gap-2">
+      <span class="font-display text-2xl md:text-3xl font-medium tracking-tight">RewardFlow</span>
+      <span class="text-xs text-neutral-500 uppercase tracking-widest font-mono">.io</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="hidden md:inline text-xs text-neutral-500 uppercase tracking-wide font-mono">Limited Campaign</span>
+      <div class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-6">
+
+    <!-- Hero Section -->
+    <section class="mb-12 md:mb-16">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-white border border-black shadow-neo-sm">
+          <span class="text-lg">🎁</span>
+          <span class="text-xs font-mono uppercase tracking-wide font-medium">Exclusive Reward</span>
+          <span class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+        </div>
+
+        <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-normal tracking-tight leading-[1.1] mb-6">
+          Claim Your<br>
+          <span class="relative inline-block">
+            Exclusive
+            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none">
+              <path d="M0 8 Q50 0, 100 6 T200 4" stroke="#22c55e" stroke-width="3" fill="none"/>
+            </svg>
+          </span>
+          Reward Today
+        </h1>
+
+        <p class="font-mono text-sm md:text-base text-neutral-600 leading-relaxed max-w-2xl mb-8">
+          Complete a quick and easy signup to unlock access to exciting rewards, special giveaways, and limited-time promotional offers.
+        </p>
+
+        <!-- Feature Checks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
+          <div class="feature-check flex items-center gap-3 px-4 py-3 bg-white border border-black shadow-neo-sm" style="animation-delay: 0.1s">
+            <i data-lucide="zap" class="w-4 h-4 text-black flex-shrink-0"></i>
+            <span class="text-sm font-mono font-medium">Fast & Simple Registration</span>
+          </div>
+          <div class="feature-check flex items-center gap-3 px-4 py-3 bg-white border border-black shadow-neo-sm" style="animation-delay: 0.2s">
+            <i data-lucide="smartphone" class="w-4 h-4 text-black flex-shrink-0"></i>
+            <span class="text-sm font-mono font-medium">100% Mobile Friendly</span>
+          </div>
+          <div class="feature-check flex items-center gap-3 px-4 py-3 bg-white border border-black shadow-neo-sm" style="animation-delay: 0.3s">
+            <i data-lucide="clock" class="w-4 h-4 text-black flex-shrink-0"></i>
+            <span class="text-sm font-mono font-medium">Limited-Time Access</span>
+          </div>
+          <div class="feature-check flex items-center gap-3 px-4 py-3 bg-white border border-black shadow-neo-sm" style="animation-delay: 0.4s">
+            <i data-lucide="shield-check" class="w-4 h-4 text-black flex-shrink-0"></i>
+            <span class="text-sm font-mono font-medium">Trusted Campaigns</span>
+          </div>
+        </div>
+
+        <!-- Social Proof Counter -->
+        <div class="flex items-center gap-4 mb-8">
+          <div class="count-pulse flex -space-x-2">
+            <div class="h-8 w-8 rounded-full border-2 border-white bg-neutral-800 flex items-center justify-center text-white text-xs font-mono">J</div>
+            <div class="h-8 w-8 rounded-full border-2 border-white bg-neutral-600 flex items-center justify-center text-white text-xs font-mono">M</div>
+            <div class="h-8 w-8 rounded-full border-2 border-white bg-neutral-900 flex items-center justify-center text-white text-xs font-mono">A</div>
+            <div class="h-8 w-8 rounded-full border-2 border-white bg-neutral-700 flex items-center justify-center text-white text-xs font-mono">K</div>
+          </div>
+          <div>
+            <p class="text-sm font-mono font-medium text-neutral-900"><span id="userCount">12,847</span>+ users participating</p>
+            <p class="text-xs font-mono text-neutral-500">Thousands claiming rewards daily</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="cta-pulse btn-primary inline-flex items-center gap-3 px-8 py-4 bg-black text-white border border-black shadow-neo font-mono text-sm font-semibold uppercase tracking-wide no-underline">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+            <span>Claim Your Reward Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <span class="text-xs font-mono text-neutral-400 self-center">Free · No credit card required</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="border-t border-neutral-300 mb-12 md:mb-16"></div>
+
+    <!-- ============================================ -->
+    <!-- SPONSOR ADS SECTION -->
+    <!-- ============================================ -->
+    <section class="mb-12 md:mb-16">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-2xl">🏆</span>
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 font-medium">Sponsored Offers</span>
+        </div>
+        <h2 class="font-display text-3xl md:text-5xl font-normal tracking-tight leading-[1.1] mb-3">
+          Today's top reward offers
+        </h2>
+        <p class="font-mono text-sm text-neutral-500 mb-10 max-w-xl">Exclusive deals from our trusted partners. Click to participate — offers may expire without notice.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Sponsor 1: PrizeZappy -->
+          <a href="https://smrturl.co/a/s22257836cc/18251?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-black flex flex-col items-center justify-center p-4 relative">
+                <span class="text-3xl mb-1">🎰</span>
+                <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest font-semibold text-center">Prize<br>Zappy</span>
+                <div class="absolute top-2 right-2 hot-badge">
+                  <span class="text-xs">🔥</span>
+                </div>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-yellow-50 border border-yellow-400 text-yellow-700 text-xs font-mono font-semibold uppercase tracking-wide">Hot</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">Chance to Win $50K</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Grand prize giveaway — enter for your shot at $50,000.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">PrizeZappy</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Sponsor 2: DailySurge -->
+          <a href="https://smrturl.co/a/s22257836cc/18396?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-red-600 flex flex-col items-center justify-center p-4">
+                <span class="text-3xl mb-1">🥤</span>
+                <span class="text-xs font-mono text-white uppercase tracking-widest font-semibold text-center">Daily<br>Surge</span>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-red-50 border border-red-400 text-red-700 text-xs font-mono font-semibold uppercase tracking-wide">Popular</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">$1,000 Coke vs Pepsi</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Pick your side and enter to win a $1,000 gift card.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">DailySurge</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Sponsor 3: GnG - 1k Amazon -->
+          <a href="https://smrturl.co/a/s22257836cc/19630?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-orange-500 flex flex-col items-center justify-center p-4">
+                <span class="text-3xl mb-1">📦</span>
+                <span class="text-xs font-mono text-white uppercase tracking-widest font-semibold text-center">GnG</span>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-orange-50 border border-orange-400 text-orange-700 text-xs font-mono font-semibold uppercase tracking-wide">$1,000</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">$1K Amazon Gift Card</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Shop your favorites — enter to win a $1,000 Amazon card.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">GnG</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Sponsor 4: GnG - CashApp $750 -->
+          <a href="https://smrturl.co/a/s22257836cc/20133?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-green-600 flex flex-col items-center justify-center p-4">
+                <span class="text-3xl mb-1">💚</span>
+                <span class="text-xs font-mono text-white uppercase tracking-widest font-semibold text-center">GnG</span>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-green-50 border border-green-400 text-green-700 text-xs font-mono font-semibold uppercase tracking-wide">Cash</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">CashApp $750</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Claim your chance at $750 sent straight to CashApp.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">GnG</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Sponsor 5: CTConnect - Paypal $100 -->
+          <a href="https://smrturl.co/a/s22257836cc/576?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-blue-600 flex flex-col items-center justify-center p-4">
+                <span class="text-3xl mb-1">💳</span>
+                <span class="text-xs font-mono text-white uppercase tracking-widest font-semibold text-center">CT<br>Connect</span>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-blue-50 border border-blue-400 text-blue-700 text-xs font-mono font-semibold uppercase tracking-wide">PayPal</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">PayPal $100</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Quick entry — win $100 sent directly to your PayPal account.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">CTConnect</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Sponsor 6: Walmart Gift Card -->
+          <a href="https://smrturl.co/a/s22257836cc/20132?s1=" target="_blank" rel="noopener noreferrer"
+            class="sponsor-card group block bg-white border border-black shadow-neo overflow-hidden no-underline">
+            <div class="flex items-stretch">
+              <div class="flex-shrink-0 w-28 bg-blue-500 flex flex-col items-center justify-center p-4">
+                <span class="text-3xl mb-1">🛒</span>
+                <span class="text-xs font-mono text-white uppercase tracking-widest font-semibold text-center">Wal<br>mart</span>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-block px-2 py-0.5 bg-blue-50 border border-blue-300 text-blue-600 text-xs font-mono font-semibold uppercase tracking-wide">Shopping</span>
+                  </div>
+                  <h3 class="font-display text-xl font-medium tracking-tight text-black mb-1">Walmart Gift Card</h3>
+                  <p class="text-xs font-mono text-neutral-500 leading-relaxed">Grab essentials and more — enter to win a Walmart gift card.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-xs font-mono text-neutral-400">Walmart</span>
+                  <span class="sponsor-arrow text-black"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="border-t border-neutral-300 mb-12 md:mb-16"></div>
+
+    <!-- How It Works -->
+    <section class="mb-12 md:mb-16">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-2xl">🔥</span>
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 font-medium">How It Works</span>
+        </div>
+        <h2 class="font-display text-3xl md:text-5xl font-normal tracking-tight leading-[1.1] mb-10">
+          Four simple steps to<br>your reward
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Step 1 -->
+          <div class="step-card group relative bg-white border border-black p-6 shadow-neo cursor-default">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl font-medium text-neutral-200 group-hover:text-green-500 transition-colors duration-300">01</span>
+              <i data-lucide="mouse-pointer-click" class="w-5 h-5 text-black"></i>
+            </div>
+            <h3 class="font-display text-xl font-medium tracking-tight mb-2">Click the Claim Button</h3>
+            <p class="text-xs font-mono text-neutral-500 leading-relaxed">Hit the claim button above to begin your reward journey.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card group relative bg-white border border-black p-6 shadow-neo cursor-default">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl font-medium text-neutral-200 group-hover:text-green-500 transition-colors duration-300">02</span>
+              <i data-lucide="user-plus" class="w-5 h-5 text-black"></i>
+            </div>
+            <h3 class="font-display text-xl font-medium tracking-tight mb-2">Complete Signup</h3>
+            <p class="text-xs font-mono text-neutral-500 leading-relaxed">Fill in your details with our quick registration form.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card group relative bg-white border border-black p-6 shadow-neo cursor-default">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl font-medium text-neutral-200 group-hover:text-green-500 transition-colors duration-300">03</span>
+              <i data-lucide="list-checks" class="w-5 h-5 text-black"></i>
+            </div>
+            <h3 class="font-display text-xl font-medium tracking-tight mb-2">Follow the Steps</h3>
+            <p class="text-xs font-mono text-neutral-500 leading-relaxed">Complete the required participation steps outlined.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card group relative bg-white border border-black p-6 shadow-neo cursor-default">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl font-medium text-neutral-200 group-hover:text-green-500 transition-colors duration-300">04</span>
+              <i data-lucide="party-popper" class="w-5 h-5 text-black"></i>
+            </div>
+            <h3 class="font-display text-xl font-medium tracking-tight mb-2">Access Your Reward</h3>
+            <p class="text-xs font-mono text-neutral-500 leading-relaxed">Submit and unlock your exclusive reward opportunity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Urgency Banner -->
+    <section class="mb-12 md:mb-16">
+      <div class="bg-black text-white border border-black p-6 md:p-8 shadow-neo-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 opacity-5">
+          <svg viewBox="0 0 100 100" fill="white">
+            <polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35"/>
+          </svg>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-lg">⚡</span>
+              <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 font-medium">Time-Sensitive</span>
+            </div>
+            <h2 class="font-display text-2xl md:text-3xl tracking-tight mb-2">Spots are limited and offers may expire soon</h2>
+            <p class="text-sm font-mono text-neutral-400">Don't miss your opportunity to join before the offer expires.</p>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-shrink-0">
+            <div class="flex gap-2">
+              <div class="bg-white text-black px-3 py-2 font-mono text-2xl font-semibold tracking-tight border border-neutral-700 shadow-neo-sm" id="timerH">02</div>
+              <div class="text-2xl font-mono font-semibold self-center">:</div>
+              <div class="bg-white text-black px-3 py-2 font-mono text-2xl font-semibold tracking-tight border border-neutral-700 shadow-neo-sm" id="timerM">47</div>
+              <div class="text-2xl font-mono font-semibold self-center">:</div>
+              <div class="bg-white text-black px-3 py-2 font-mono text-2xl font-semibold tracking-tight border border-neutral-700 shadow-neo-sm" id="timerS">33</div>
+            </div>
+            <span class="text-xs font-mono text-neutral-500 uppercase tracking-wide">Remaining</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signup Form Section -->
+    <section id="signupSection" class="mb-12 md:mb-16 hidden">
+      <div class="max-w-lg mx-auto">
+        <div class="bg-white border border-black shadow-neo-lg p-8 relative">
+          <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+          <div class="relative">
+            <div class="text-center mb-6">
+              <span class="text-4xl mb-3 block">🎉</span>
+              <h2 class="font-display text-2xl md:text-3xl tracking-tight mb-2">Claim Your Reward</h2>
+              <p class="text-xs font-mono text-neutral-500">Complete the form below to get started</p>
+            </div>
+
+            <form id="signupForm" onsubmit="handleSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wide font-semibold mb-2">Full Name</label>
+                <input type="text" required placeholder="Enter your name"
+                  class="w-full px-4 py-3 border border-black shadow-neo-sm font-mono text-sm bg-white focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-neo-sm transition-all outline-none placeholder:text-neutral-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wide font-semibold mb-2">Email Address</label>
+                <input type="email" required placeholder="you@example.com"
+                  class="w-full px-4 py-3 border border-black shadow-neo-sm font-mono text-sm bg-white focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-neo-sm transition-all outline-none placeholder:text-neutral-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wide font-semibold mb-2">Phone (Optional)</label>
+                <input type="tel" placeholder="+1 (555) 000-0000"
+                  class="w-full px-4 py-3 border border-black shadow-neo-sm font-mono text-sm bg-white focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-neo-sm transition-all outline-none placeholder:text-neutral-400">
+              </div>
+
+              <div class="flex items-start gap-2 pt-2">
+                <input type="checkbox" required id="agreeTerms" class="mt-1 h-4 w-4 accent-black">
+                <label for="agreeTerms" class="text-xs font-mono text-neutral-500 leading-relaxed">
+                  I agree to the participation requirements and understand this is a limited-time promotional offer.
+                </label>
+              </div>
+
+              <button type="submit"
+                class="btn-primary w-full flex items-center justify-center gap-2 px-6 py-4 bg-black text-white border border-black shadow-neo font-mono text-sm font-semibold uppercase tracking-wide cursor-pointer">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+                <span>Unlock Reward</span>
+              </button>
+            </form>
+
+            <div class="mt-4 flex items-center justify-center gap-4 text-xs font-mono text-neutral-400">
+              <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Secure</span>
+              <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3 h-3"></i> Verified</span>
+              <span class="flex items-center gap-1"><i data-lucide="eye-off" class="w-3 h-3"></i> Private</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Section -->
+    <section id="successSection" class="mb-12 md:mb-16 hidden">
+      <div class="max-w-lg mx-auto text-center">
+        <div class="bg-white border border-black shadow-neo-lg p-10 relative overflow-hidden">
+          <div id="successConfetti" class="absolute inset-0 pointer-events-none"></div>
+          <div class="relative">
+            <span class="text-6xl block mb-4">🎊</span>
+            <h2 class="font-display text-3xl md:text-4xl tracking-tight mb-3">You're In!</h2>
+            <p class="font-mono text-sm text-neutral-600 leading-relaxed mb-6">
+              Your reward access has been unlocked. Check your email for the next steps and your exclusive offer details.
+            </p>
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-500 text-green-700 text-xs font-mono font-medium mb-6">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Reward claim submitted successfully
+            </div>
+
+            <!-- SmartLink redirect -->
+            <div class="mt-6 pt-6 border-t border-neutral-200">
+              <p class="text-xs font-mono text-neutral-500 mb-4">Your exclusive reward is waiting for you:</p>
+              <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+                class="btn-primary inline-flex items-center gap-3 px-8 py-4 bg-black text-white border border-black shadow-neo font-mono text-sm font-semibold uppercase tracking-wide no-underline">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Access Your Reward</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions CTA Grid -->
+    <section class="mb-12 md:mb-16">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 font-medium">Quick Actions</span>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-normal tracking-tight leading-[1.1] mb-8">
+          Multiple ways to get started
+        </h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Claim Now
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Unlock Reward
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Start Here
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Get Access
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Continue
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Claim Your Gift
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline text-black hover:bg-neutral-50 block">
+            Redeem Offer
+          </a>
+          <a href="https://smrturl.co/ef5ed62" target="_blank" rel="noopener noreferrer"
+            class="btn-primary bg-black text-white border border-black shadow-neo-sm px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wide text-center no-underline block">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-300 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-lg tracking-tight">RewardFlow</span>
+          <span class="h-4 w-px bg-neutral-300"></span>
+          <span class="text-xs font-mono text-neutral-400">Trusted Promotional Campaigns</span>
+        </div>
+        <p class="text-xs font-mono text-neutral-400 text-center md:text-right leading-relaxed max-w-lg">
+          Participation requirements may apply. Offers available for a limited time only. Must be 18+ to participate. Void where prohibited. Sponsors are responsible for prize fulfillment.
+        </p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-xs font-mono text-neutral-400">
+          © 2025 RewardFlow. All rights reserved.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="text-xs font-mono text-neutral-400 hover:text-black hover:underline transition-colors">Terms</a>
+          <a href="#" class="text-xs font-mono text-neutral-400 hover:text-black hover:underline transition-colors">Privacy</a>
+          <a href="#" class="text-xs font-mono text-neutral-400 hover:text-black hover:underline transition-colors">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black text-white px-6 py-3 border border-black shadow-neo font-mono text-sm flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4"></i>
+    <span id="toastText">Scrolling to signup form...</span>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+
+    // Countdown Timer
+    let totalSeconds = 2 * 3600 + 47 * 60 + 33;
+
+    function updateTimer() {
+      if (totalSeconds <= 0) return;
+      totalSeconds--;
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      document.getElementById('timerH').textContent = String(h).padStart(2, '0');
+      document.getElementById('timerM').textContent = String(m).padStart(2, '0');
+      document.getElementById('timerS').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateTimer, 1000);
+
+    // Animated user counter
+    let baseCount = 12847;
+    function updateCounter() {
+      baseCount += Math.floor(Math.random() * 3);
+      document.getElementById('userCount').textContent = baseCount.toLocaleString();
+    }
+    setInterval(updateCounter, 5000);
+
+    // Show signup form
+    function showSignup(message) {
+      const signupSection = document.getElementById('signupSection');
+      signupSection.classList.remove('hidden');
+      signupSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(message);
+      spawnConfetti(document.getElementById('confettiContainer'));
+    }
+
+    // Handle form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      const signup = document.getElementById('signupSection');
+      const success = document.getElementById('successSection');
+
+      signup.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      spawnConfetti(document.getElementById('successConfetti'));
+      showToast('🎊 Reward claim submitted successfully!');
+
+      lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+    }
+
+    // Toast system
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Confetti effect
+    function spawnConfetti(container) {
+      if (!container) return;
+      const colors = ['#000000', '#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
+      for (let i = 0; i < 30; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.cssText = `
+          position: absolute;
+          left: ${Math.random() * 100}%;
+          top: -10px;
+          width: ${Math.random() * 8 + 4}px;
+          height: ${Math.random() * 8 + 4}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border: 1px solid rgba(0,0,0,0.2);
+          animation-delay: ${Math.random() * 0.5}s;
+          animation-duration: ${1 + Math.random() * 1}s;
+        `;
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 2500);
+      }
+    }
+
+    // Sponsor ad click tracking
+    document.querySelectorAll('.sponsor-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const name = this.querySelector('h3').textContent;
+        showToast(`🎉 Opening: ${name}`);
+      });
+    });
+  </script>
+
+</body>
+</html>
